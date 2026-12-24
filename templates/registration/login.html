@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Вход · Электронный дневник{% endblock %}
+{% block content %}
+<section class="login-layout">
+  <div class="login-intro"><span class="eyebrow">Школьная жизнь — под рукой</span><h1>Ваш учебный день<br>в одном месте.</h1><p>Оценки, задания, расписание и важные объявления — всё, что нужно для учёбы.</p><div class="login-decoration"><span>4</span><span>5</span><span>5</span><small>Новый день — новые возможности</small></div></div>
+  <div class="login-card"><span class="eyebrow">Личный кабинет</span><h2>С возвращением</h2><p class="muted">Войдите под своей учётной записью</p>
+    {% if form.errors %}<div class="alert alert-danger">Неверный логин или пароль. Проверьте данные и попробуйте ещё раз.</div>{% endif %}
+    <form method="post">{% csrf_token %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <label for="id_username">Логин</label>{{ form.username }}
+      <label for="id_password">Пароль</label>{{ form.password }}
+      <button class="btn btn-primary w-100 mt-3" type="submit">Войти в дневник <span aria-hidden="true">→</span></button>
+    </form><p class="login-note">Учётную запись выдаёт администратор школы.</p>
+  </div>
+</section>
+{% endblock %}
